@@ -1,7 +1,7 @@
 package main
 
 import (
-	"bufio"
+	"adventofcode/internal/aoc"
 	"fmt"
 	"log"
 	"os"
@@ -107,23 +107,18 @@ func main() {
 	if len(os.Args) != 2 {
 		log.Fatalf("usage: %s <input>", os.Args[0])
 	}
-	f, err := os.Open(os.Args[1])
+	lines, err := aoc.ReadLines(os.Args[1])
 	if err != nil {
 		log.Fatal(err)
 	}
-	defer f.Close()
-	sc := bufio.NewScanner(f)
 	var instructions []instruction
-	for sc.Scan() {
-		cur, err := parse(sc.Text())
+	for _, line := range lines {
+		cur, err := parse(line)
 		if err != nil {
 			log.Fatal(err)
 		}
 		instructions = append(instructions, cur)
 	}
-	if err := sc.Err(); err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(part1(instructions))
-	fmt.Println(part2(instructions))
+	fmt.Println(part1(instructions)) // 543903
+	fmt.Println(part2(instructions)) // 14687245
 }
