@@ -37,9 +37,13 @@ next:
 }
 
 func part1(barCodes []string) int {
-	count := 0
+	counter := map[string]int{}
 	for _, code := range barCodes {
-		count += minInstructions(code)
+		counter[code]++
+	}
+	count := 0
+	for code, n := range counter {
+		count += minInstructions(code) * n
 	}
 	return count
 }
