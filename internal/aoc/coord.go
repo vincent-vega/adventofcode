@@ -4,15 +4,12 @@ type Point2D struct {
 	X, Y int
 }
 
-func Abs(x int) int { // TODO move
-	if x < 0 {
-		return -x
-	}
-	return x
-}
-
 func (p Point2D) Add(q Point2D) Point2D {
 	return Point2D{X: p.X + q.X, Y: p.Y + q.Y}
+}
+
+func (p Point2D) Sub(q Point2D) Point2D {
+	return Point2D{X: p.X - q.X, Y: p.Y - q.Y}
 }
 
 func Adj(p Point2D, memo map[Point2D][]Point2D) []Point2D {
